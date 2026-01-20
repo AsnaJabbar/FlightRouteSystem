@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Nth Node Search</h1>
+    <p class="subtitle">Traverse the network structure step-by-step.</p>
+</div>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Find Airport</button>
+    </form>
+</div>
+
+{% if result or error %}
+{% if error %}
+<div class="result-error">
+    <h3>Search Failed</h3>
+    <p>{{ error }}</p>
+</div>
+{% else %}
+<div class="result-box">
+    <h3 style="color: var(--success); margin-bottom: 1rem;">Destination Found: {{ result.code }}</h3>
+    <p style="color: var(--text-gray);">Path Taken:</p>
+    <div class="path-sequence">
+        {% for code in path %}
+        <div class="node-circle">{{ code }}</div>
+        {% if not forloop.last %}
+        <span class="arrow">→</span>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

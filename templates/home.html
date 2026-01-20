@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Flight Command Center</h1>
+    <p class="subtitle">Analyze routes, optimize durations, and manage the airway network.</p>
+</div>
+
+<div class="grid">
+    <a href="{% url 'add_route' %}" class="feature-card">
+        <div class="feature-icon">✈️</div>
+        <h3>Manage Routes</h3>
+        <p style="color: var(--text-gray); margin-top: 0.5rem;">Add new airports and connection paths to the system.</p>
+    </a>
+
+    <a href="{% url 'q1' %}" class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Nth Node Scanner</h3>
+        <p style="color: var(--text-gray); margin-top: 0.5rem;">Find a specific airport by traversing N steps in a direction.</p>
+    </a>
+
+    <a href="{% url 'q2' %}" class="feature-card">
+        <div class="feature-icon">📏</div>
+        <h3>Longest Path</h3>
+        <p style="color: var(--text-gray); margin-top: 0.5rem;">Discover the furthest reachable destination based on duration.</p>
+    </a>
+
+    <a href="{% url 'q3' %}" class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Quickest Route</h3>
+        <p style="color: var(--text-gray); margin-top: 0.5rem;">Calculate the absolute shortest path between two airports.</p>
+    </a>
+</div>
+{% endblock %}

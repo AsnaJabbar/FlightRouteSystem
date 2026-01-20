@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Longest Path Scanner</h1>
+    <p class="subtitle">Identify the most distant airport based on flight duration.</p>
+</div>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Analyze Network</button>
+    </form>
+</div>
+
+{% if result_node %}
+<div class="result-box">
+    <h3 style="color: var(--success); margin-bottom: 0.5rem;">Furthest Airport: {{ result_node.code }}</h3>
+    <h1 style="color: var(--text-light); margin-bottom: 1.5rem;">{{ max_duration }} <span
+            style="font-size: 1rem; color: var(--text-gray);">total minutes</span></h1>
+
+    <p style="color: var(--text-gray);">Complete Route:</p>
+    <div class="path-sequence">
+        {% for code in path %}
+        <div class="node-circle">{{ code }}</div>
+        {% if not forloop.last %}
+        <span class="arrow">→</span>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
